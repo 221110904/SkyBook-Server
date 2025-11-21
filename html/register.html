@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/registerStyle.css">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/header&footer.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>SkyBook - Register</title>
+
+
+</head>
+
+<body id="homepageBody">
+    <header>
+        <h1>SkyBook</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            |
+            <a href="search.html">Search</a> 
+            |
+            <a href="plans.html">Plans</a>
+            |
+            <a href="support.html">Support</a>
+            |
+            <a href="login.html">Profile</a>
+        </nav>
+    </header>
+    
+    <section id="form-block">
+        <h2>Create Account</h2>
+        <h5 class="login-link">Already have an account? <a href="login.html">Login Here.</a></h5>
+        <br>
+        <form id="register-form">
+            
+            <label for="reg-username">Full Name:</label>
+            <input type="text" id="reg-username" name="username" placeholder="John Doe" required minlength="3">
+            
+            <label for="reg-email">Email Address:</label>
+            <input type="email" id="reg-email" name="email" placeholder="name@example.com" required>
+            
+            <label for="reg-password">Password:</label>
+            <input type="password" id="reg-password" name="password" 
+                   required>
+            
+            <label for="reg-phone">Phone Number:</label>
+            <input type="tel" id="reg-phone" name="phone" placeholder="e.g., 555-123-4567" required>
+        
+            <label for="reg-plan">Select Initial Plan:</label>
+            <select id="reg-plan" name="plan" required>
+                <option value="" disabled selected>Choose a plan...</option>
+                <option value="basic">Basic (Free Trial)</option>
+                <option value="pro">SkyBook Pro</option>
+                <option value="premium">SkyBook Premium</option>
+            </select>
+            
+            <br/><br/>
+            <button type="submit" id="submit-register">Register</button>
+        </form>
+    </section>
+    
+    <footer>
+        <h1>SkyBook</h1>
+        <h3>contact:</h3>
+        <br>
+        <p>phone:800-7878991</p>
+        <bR>
+        <p>email:support@skybook.com</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const db = supabase.createClient(
+    "https://vcvsvehyqqpspgkcrvip.supabase.co",
+    "sb_publishable_p1C9Vq6RFebpxifi6xmejg_wVPRU828"
+  );
+</script>
+
+<script>
+document.getElementById("register-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const fullName = document.getElementById("reg-username").value;
+    const email    = document.getElementById("reg-email").value;
+    const password = document.getElementById("reg-password").value;
+    const plan     = document.getElementById("reg-plan").value;
+
+    const { data, error } = await db.auth.signUp({
+        email,
+        password,
+        options: {
+            data: {
+                full_name: fullName,
+                plan: plan
+            }
+        }
+    });
+
+    if (error) {
+        console.log(error);
+        alert(error.message);
+        return;
+    }
+
+    alert("Account created! Redirecting...");
+    window.location.href = "login.html";
+});
+</script>
+
+</body>
+
+
+</html>

@@ -1,0 +1,103 @@
+html {
+    min-width: 360px;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background-image: url(../images/pexels-sevenstormphotography-728824.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+
+#main {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 80vh;
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+#contact-form {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    margin: 0 20px; 
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 600px;
+    width: 100%;
+    
+    display: flex; 
+    flex-direction: column;
+    gap: 15px; 
+}
+
+#contact-form h2 {
+    margin-bottom: 5px;
+}
+
+#contact-form p {
+    margin-bottom: 10px;
+    color: var(--color-card-fg);
+}
+
+
+#contact-form label {
+    font-weight: 600;
+}
+
+#contact-form input[type="text"],
+#contact-form input[type="email"],
+#contact-form textarea {
+    padding: 10px;
+    border: 1px solid var(--color-card-fg);
+    border-radius: 5px;
+    background-color: var(--color-main-bg);
+    color: var(--color-text);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#contact-form textarea {
+    resize: vertical; 
+}
+
+#submit-contact {
+    background-color: var(--color-primary);
+    color: var(--color-text);
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 110%;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#submit-contact:hover {
+    background-color: var(--color-primary-hover);
+}
+
+/**
+* For small screens ( < 679px )
+**/
+@media screen and (max-width: 679px) {
+}
+
+/**
+* For medium screens ( 680px -> 979px )
+**/
+@media screen and (min-width: 680px) and (max-width: 979px) {
+}
+
+/**
+* For large screens ( >= 980px )
+**/
+@media screen and (min-width: 980px) {
+}

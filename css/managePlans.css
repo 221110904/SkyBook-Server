@@ -1,0 +1,43 @@
+        body { display:none; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255,255,255,0.05);
+            color: white;
+            margin-top: 30px;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        th { background: rgba(255,255,255,0.1); }
+        button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .delete-btn { background: #b30000; color: white; }
+        .save-btn { background: green; color:white; }
+
+        .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.header-row h2 {
+    color: white;
+    margin: 0;
+}
+
+#add-plan-btn {
+    padding: 6px 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}

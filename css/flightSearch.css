@@ -1,0 +1,186 @@
+/* searchStyle.css */
+
+/*
+   NOTE: CSS variables are assumed to be defined and imported via header&footer.css
+*/
+
+body {
+    /* Set a neutral background for the main content area */
+    background-color: #f4f4f9; 
+    font-family: var(--font-ui);
+    color: #333;
+}
+
+#main-content {
+    background-color: var(--color-main-bg); /* Use the dark background variable */
+    padding: 40px 20px;
+    min-height: 80vh;
+}
+
+/* ------------------ Search Form (CSS GRID & FLEXBOX) ------------------ */
+
+#flight-search-form {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    margin: 0 auto 50px auto;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 1000px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    
+    /* Use CSS Grid for the overall form layout, making it responsive */
+    display: grid;
+    grid-template-columns: 1fr; /* Default: Single column for mobile */
+    gap: 20px;
+}
+
+#flight-search-form h2 {
+    grid-column: 1 / -1; /* Header spans all columns */
+    margin-bottom: 10px;
+    color: var(--color-card-fg);
+}
+
+.form-group {
+    /* Use Flexbox for aligning label and input vertically */
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Style for all form inputs */
+#flight-search-form input {
+    padding: 12px;
+    border: 1px solid var(--color-card-fg);
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-text);
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+#search-button {
+    grid-column: 1 / -1; /* Button spans all columns */
+    background-color: var(--color-primary); 
+    color: var(--color-text);
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 115%;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#search-button:hover {
+    background-color: var(--color-primary-hover);
+}
+
+
+/* ------------------ Search Results Table (Responsive) ------------------ */
+
+#results-section {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: var(--color-surface);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+#results-section h3 {
+    color: var(--color-text);
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: 10px;
+}
+
+#flight-results-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+#flight-results-table thead {
+    display: none; /* Hide header row on mobile */
+    background-color: var(--color-primary-hover);
+    color: var(--color-text);
+}
+
+#flight-results-table th, 
+#flight-results-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-card-accent);
+}
+
+#flight-results-table th {
+    font-weight: 700;
+    font-size: 1.1em;
+}
+
+#flight-results-table td {
+    color: var(--color-card-fg);
+}
+
+.placeholder-row {
+    text-align: center;
+    font-style: italic;
+    padding: 30px !important;
+    color: var(--color-card-fg);
+}
+
+/* Flight Card Layout for Mobile (Simulating a card look with display: block) */
+#flight-results-table tbody tr {
+    display: block; /* Each row acts like a block (card) */
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: rgba(5, 29, 110, 0.2); /* var(--color-card-accent) */
+    border: 1px solid var(--color-primary);
+}
+
+/* Use data attributes or generated content to show column names on mobile */
+#flight-results-table td::before {
+    content: attr(data-label);
+    font-weight: bold;
+    display: block;
+    color: var(--color-primary);
+    margin-bottom: 2px;
+    font-size: 0.9em;
+}
+
+/* ------------------ Media Query for Desktop/Tablet Layout ------------------ */
+
+@media screen and (min-width: 768px) {
+    
+    /* Search Form: 2-column layout */
+    #flight-search-form {
+        grid-template-columns: repeat(4, 1fr); /* 4 equal columns on desktop */
+    }
+    .form-group:nth-child(5) { /* The button is the 5th element in the grid flow */
+        grid-column: 1 / -1; /* Make the button span all 4 columns */
+    }
+
+    /* Table: Standard Table Layout */
+    #flight-results-table thead {
+        display: table-header-group; /* Show the header row */
+    }
+
+    #flight-results-table tbody tr {
+        display: table-row; /* Rows revert to standard table rows */
+        margin-bottom: 0;
+        padding: 0;
+        background-color: transparent;
+        border: none;
+    }
+
+    #flight-results-table td {
+        display: table-cell; /* Cells revert to standard table cells */
+        border: 1px solid var(--color-card-accent);
+    }
+
+    #flight-results-table td::before {
+        content: none; /* Hide the mobile column name label */
+    }
+}

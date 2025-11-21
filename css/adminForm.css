@@ -1,0 +1,118 @@
+body {
+    background-color: #f4f4f9; 
+    font-family: var(--font-ui);
+    color: #333;
+}
+
+#main-content {
+    background-color: var(--color-main-bg);
+    padding: 40px 20px;
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+#add-plan-form {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    margin: 50px 20px;
+    padding: 40px;
+    border-radius: 12px;
+    max-width: 800px;
+    width: 100%;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 20px;
+}
+
+#add-plan-form h2 {
+    grid-column: 1 / -1; 
+    margin-bottom: 10px;
+    color: var(--color-card-fg);
+}
+
+#add-plan-form p {
+    grid-column: 1 / -1;
+    margin-bottom: 20px;
+    color: var(--color-card-fg);
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#add-plan-form input[type="text"],
+#add-plan-form input[type="number"],
+#add-plan-form textarea {
+    padding: 12px;
+    border: 1px solid var(--color-card-fg);
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-text);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#add-plan-form select {
+    padding: 12px;
+    border: 1px solid var(--color-card-fg);
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-text); 
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#add-plan-form select option {
+    background: #FFFFFF;
+    color: #000000;
+}
+
+
+.feature-group .checkbox-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    border: 1px dashed var(--color-card-fg);
+    border-radius: 6px;
+}
+
+.feature-group label {
+    font-weight: normal;
+}
+
+#submit-plan {
+    grid-column: 1 / -1;
+    background-color: var(--color-price);
+    color: var(--color-main-bg);
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 115%;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+#submit-plan:hover {
+    background-color: darkgreen;
+}
+
+@media screen and (max-width: 767px) {
+    #add-plan-form {
+        grid-template-columns: 1fr;
+    }
+    .full-width {
+        grid-column: 1;
+    }
+}

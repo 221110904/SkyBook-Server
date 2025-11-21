@@ -1,0 +1,123 @@
+body {
+    background-image: url(../images/pexels-guiirossi-1815396.jpg);
+    font-family: var(--font-ui);
+    color: #333;
+}
+
+#main-dashboard {
+    background-color: var(--color-main-bg);
+    padding: 40px 20px;
+    min-height: 80vh;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.dashboard-header {
+    color: var(--color-text);
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--color-primary);
+    margin-bottom: 30px;
+}
+
+.user-info {
+    color: var(--color-card-fg);
+    font-style: italic;
+}
+
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.dashboard-card {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.dashboard-card h3 {
+    color: var(--color-primary);
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+
+.trip-card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.trip-card {
+    background-color: var(--color-card-accent);
+    padding: 15px;
+    border-left: 5px solid var(--color-primary);
+    border-radius: 8px;
+}
+
+.trip-card h4 {
+    color: var(--color-card-fg);
+    margin-bottom: 5px;
+}
+
+.view-details-btn, .view-history-btn, .manage-btn {
+    background-color: var(--color-primary);
+    color: var(--color-text);
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 15px;
+    transition: background-color 0.3s;
+}
+
+.view-details-btn:hover, .view-history-btn:hover, .manage-btn:hover {
+    background-color: var(--color-primary-hover);
+}
+
+#logout-button {
+    background-color: #cc0000;
+    color: var(--color-text);
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 700;
+    display: block;
+    margin: 30px auto 0 auto;
+    cursor: pointer;
+}
+
+
+@media screen and (min-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 2fr 1fr; 
+        grid-template-areas: 
+            "upcoming past"
+            "upcoming billing";
+    }
+
+    .upcoming-trips {
+        grid-area: upcoming;
+    }
+    
+    .past-trips {
+        grid-area: past;
+    }
+
+    .billing-info {
+        grid-area: billing;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .dashboard-grid {
+        grid-template-columns: 3fr 1fr;
+    }
+}

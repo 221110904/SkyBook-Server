@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Plans - Admin</title>
+
+    <link rel="stylesheet" href="../../css/adminForm.css"> <!-- reuse same styling -->
+    <link rel="stylesheet" href="../../css/reset.css">
+    <link rel="stylesheet" href="../../css/managePlans.css">
+    <link rel="stylesheet" href="../../css/header&footer.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <script>
+        const db = supabase.createClient(
+            "https://vcvsvehyqqpspgkcrvip.supabase.co",
+            "sb_publishable_p1C9Vq6RFebpxifi6xmejg_wVPRU828"
+        );
+
+        // check if admin
+        (async () => {
+            const { data, error } = await db.auth.getUser();
+            const user = data?.user;
+
+            if (error || !user) {
+                window.location.href = "../login.html";
+                return;
+            }
+
+            if (user.user_metadata?.role !== "admin") {
+                window.location.href = "../customer/profile.html";
+                return;
+            }
+
+            document.body.style.display = "block";
+        })();
+    </script>
+
+</head>
+
+<body>
+    <header>
+        <h1>SkyBook (Admin)</h1>
+        <nav>
+            <a href="managePlans.html">Manage Plans</a> |
+            <a href="manageFeedback.html">Manage Feedback</a> |
+            <a href="profile.html">Profile</a>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <section style="width:90%; max-width:1200px; margin:auto;">
+<div class="header-row">
+    <h2>Manage Plans</h2>
+    <a href="adminForm.html">
+    <button id="add-plan-btn">Add Plan</button>
+    </a>
+</div>
+
+
+            <table id="plans-table">
+                <thead>
+                    <tr>
+                        <th>Plan Name</th>
+                        <th>Price</th>
+                        <th>Billing Cycle</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody id="plans-body"></tbody>
+            </table>
+        </section>
+ 
+
+</main>
+
+    
+            <footer>
+        <h1>SkyBook</h1>
+        <h3>contact:</h3>
+        <br>
+        <p>phone:800-7878991</p>
+        <br>
+        <p>email:support@skybook.com</p>
+    </footer>
+</body>
+</html>

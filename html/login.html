@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/loginStyle.css">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/header&footer.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>SkyBook - Login</title>
+</head>
+
+<body id="homepageBody">
+    <header>
+        <h1>SkyBook</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            |
+            <a href="plans.html">Plans</a>
+            |
+            <a href="login.html">Profile</a>
+        </nav>
+    </header>
+    <section id="form-block">
+        <h2>Login</h2>
+        <h5>Don't have an account? <a href="register.html" class="register-link">Register Now!</a></h5>
+        <br>
+        <form id="login-form">
+            
+            <label for="login-email">Email Address:</label>
+            <input type="email" id="login-email" name="email" placeholder="name@example.com" required>
+            <BR>
+            
+            <label for="login-password">Password:</label>
+            <input type="password" id="login-password" name="password" required>
+            
+            <button type="submit" id="submit-login">Login</button>
+        </form>
+    </section>
+    <footer>
+        <h1>SkyBook</h1>
+        <h3>contact:</h3>
+        <br>
+        <p>phone:800-7878991</p>
+        <bR>
+        <p>email:support@skybook.com</p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+// Initialize Supabase client
+const db = supabase.createClient(
+  "https://vcvsvehyqqpspgkcrvip.supabase.co",
+  "sb_publishable_p1C9Vq6RFebpxifi6xmejg_wVPRU828"
+);
+
+// Handle login form submit
+document.getElementById("login-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById("login-email").value;
+    const password = document.getElementById("login-password").value;
+
+    const { data, error } = await db.auth.signInWithPassword({
+        email,
+        password
+    });
+    
+    if (error) {
+        alert("Login failed: " + error.message);
+        console.error(error);
+        return;
+    }
+
+    const user = data.user;
+
+    // Admin or Customer routing
+    if (user.app_metadata.role === "admin") {
+        window.location.href = "admin/profile.html";
+    } else {
+        window.location.href = "customer/dashboard.html";
+    }
+});
+
+// Auto redirect if already logged in
+(async () => {
+    const { data: { user } } = await db.auth.getUser();
+
+    if (user) {
+        console.log("Already logged in");
+
+        if (user.app_metadata.role === "admin") {
+            window.location.href = "admin/profile.html";
+        } else {
+            window.location.href = "customer/dashboard.html";
+        }
+    }
+})();
+</script>
+
+
+</body>
+
+
+</html>

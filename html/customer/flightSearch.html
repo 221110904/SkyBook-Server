@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../css/flightSearch.css">
+    <link rel="stylesheet" href="../../css/reset.css">
+    <link rel="stylesheet" href="../../css/header&footer.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>SkyBook - Search Flights</title>
+</head>
+<body id="searchBody">
+    <header>
+        <h1>SkyBook</h1>
+        <nav>
+        <a href="dashboard.html">Home</a> |
+        <a href="flightSearch.html">Search</a> |
+        <a href="userPlans.html">Plans</a> |
+        <a href="support.html">Support</a> |
+        <a href="profile.html">Profile</a>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <section id="search-section">
+            <form id="flight-search-form">
+                <h2>Find Your Next Flight</h2>
+                
+                <div class="form-group">
+                    <label for="origin">Origin Airport:</label>
+                    <input type="text" id="origin" name="origin" required pattern="[A-Z]{3}" title="Please use 3 capital letters (e.g., DXB)" placeholder="e.g., DXB" maxlength="3">
+                </div>
+                
+                <div class="form-group">
+                    <label for="destination">Destination Airport:</label>
+                    <input type="text" id="destination" name="destination" required pattern="[A-Z]{3}" title="Please use 3 capital letters (e.g., LHR)" placeholder="e.g., LHR" maxlength="3">
+                </div>
+                
+                <div class="form-group">
+                    <label for="departure-date">Departure Date:</label>
+                    <input type="date" id="departure-date" name="departure-date" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="passengers">Number of Passengers:</label>
+                    <input type="number" id="passengers" name="passengers" value="1" min="1" max="9" required> 
+                </div>
+                
+                <button type="submit" id="search-button">Search Flights</button>
+            </form>
+        </section>
+
+        <section id="results-section">
+            <h3>Available Flights</h3>
+            <table id="flight-results-table">
+                <thead>
+                    <tr>
+                        <th>Flight #</th>
+                        <th>Airline</th>
+                        <th>Departure (Time & Code)</th>
+                        <th>Arrival (Time & Code)</th>
+                        <th>Duration</th>
+                        <th>Price</th>
+                        <th>Book</th>
+                    </tr>
+                </thead>
+                <tbody id="results-tbody">
+                    <tr>
+                        <td colspan="7" class="placeholder-row">Search above to find the best deals!</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <h1>SkyBook</h1>
+        <h3>contact:</h3>
+        <br>
+        <p>phone:800-7878991</p>
+        <br>
+        <p>email:support@skybook.com</p>
+    </footer>
+</body>
+</html>

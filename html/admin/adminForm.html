@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../css/adminForm.css">
+    <link rel="stylesheet" href="../../css/reset.css">
+    <link rel="stylesheet" href="../../css/header&footer.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>SkyBook - Add New Plan</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const db = supabase.createClient(
+  "https://vcvsvehyqqpspgkcrvip.supabase.co",
+  "sb_publishable_p1C9Vq6RFebpxifi6xmejg_wVPRU828"
+);
+
+(async () => {
+  const { data, error } = await db.auth.getUser();
+alert("role raw: " + JSON.stringify(user.user_metadata));
+  // If there's any error, assume not logged in
+  if (error || !user) {
+    window.location.href = "../login.html";
+    return;
+  }
+
+  // If the role is NOT admin, send to profile
+  if (user.user_metadata?.role !== "admin") {
+    window.location.href = "../profile.html";
+    return;
+  }
+
+  // Admin confirmed → show page
+  document.body.style.display = "block";
+})();
+</script>
+
+</head>
+
+
+<body>
+
+
+
+    <header>
+        <h1>SkyBook (Admin)</h1>
+        <nav>
+            
+            
+            <a href="managePlans.html">Manage Plans</a>
+            |
+            <a href="manageFeedback.html">Manage Feedback</a>
+            |
+            <a href="profile.html">Profile</a>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <form id="add-plan-form">
+            <h2>Create New Subscription Plan</h2>
+            <p>Define the details, pricing, and features for a new SaaS plan.</p>
+
+            <div class="form-group">
+                <label for="plan-name">Plan Name:</label>
+                <input type="text" id="plan-name" name="plan-name" required placeholder="e.g., SkyBook Enterprise">
+            </div>
+
+            <div class="form-group">
+                <label for="price">Monthly Price (USD):</label>
+                <input type="number" id="price" name="price" required min="0.01" step="0.01" placeholder="e.g., 99.99">
+            </div>
+
+            <div class="form-group">
+                <label for="billing-cycle">Billing Cycle:</label>
+                <select id="billing-cycle" name="billing-cycle" required>
+                    <option value="" disabled selected>Select cycle...</option>
+                    <option value="monthly">Monthly</option>
+                    <option value="quarterly">Quarterly</option>
+                    <option value="annually">Annually</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="description">Plan Description:</label>
+                <textarea id="description" name="description" rows="4" required placeholder="A short description of the plan benefits and target audience."></textarea>
+            </div>
+
+
+            <button type="submit" id="submit-plan">Add Plan</button>
+        </form>
+    </main>
+
+    <footer>
+        <h1>SkyBook</h1>
+        <h3>contact:</h3>
+        <br>
+        <p>phone:800-7878991</p>
+        <br>
+        <p>email:support@skybook.com</p>
+    </footer>
+</body>
+</html>

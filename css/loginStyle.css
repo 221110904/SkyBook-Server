@@ -1,0 +1,84 @@
+body {
+    background-image: url(../images/pexels-raf-jabri-29128-113585.jpg); 
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: var(--font-ui);
+}
+
+#form-block {
+    background-color: rgba(0, 0, 0, 0.75);
+    color: var(--color-text);
+    margin: 80px auto;
+    padding: 40px;
+    max-width: 500px;
+    width: 90%; 
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+#login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; 
+}
+
+#login-form h2 {
+    margin-bottom: 5px;
+}
+
+#login-form h5 {
+    margin-bottom: 20px;
+}
+
+.register-link {
+    color: var(--color-primary);
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.register-link:hover {
+    color: var(--color-primary-hover);
+}
+
+#login-form label {
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+#login-form input {
+    padding: 12px;
+    background-color: var(--color-main-bg);
+    color: var(--color-text);
+    border: 1px solid var(--color-card-fg);
+    border-radius: 6px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#submit-login {
+    padding: 14px 25px; 
+    
+    font-size: 1.1em;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 20px;
+    
+    background-color: var(--color-primary);
+    color: var(--color-text);
+    width: 100%; 
+    box-sizing: border-box;
+    transition: background-color 0.3s;
+}
+
+#submit-login:hover {
+    background-color: var(--color-primary-hover);
+}
+
+footer {
+    margin-top: 100px;
+}
+ 
